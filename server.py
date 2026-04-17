@@ -1,7 +1,8 @@
-from flask import Flask, jsonify, request
-from flask_cors import CORS
+from flask import Flask, request, jsonify
+from flask_cors import CORS 
 
 app = Flask(__name__)
+CORS(app) 
 
 events = [
     {"id": 1, "title": "Yoga in the Park"},
@@ -21,7 +22,7 @@ def add_event():
     data = request.get_json()
     new_id = max((e["id"] for e in events), default=0) + 1
     new_event = {"id": new_id, "title": data["title"]}
-    products.append(new_event)
+    events.append(new_event)
     return jsonify(new_event), 201
 
 if __name__ == "__main__":
