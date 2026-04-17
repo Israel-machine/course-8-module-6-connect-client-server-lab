@@ -20,8 +20,8 @@ def get_events():
 def add_event():
     data = request.get_json()
     new_id = max((e["id"] for e in events), default=0) + 1
-   new_event = {"id": new_id, "title": data["title"]}
-   products.append(new_event)
+    new_event = {"id": new_id, "title": data["title"]}
+    products.append(new_event)
     return jsonify(new_event), 201
 
 if __name__ == "__main__":
